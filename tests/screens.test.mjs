@@ -12,7 +12,7 @@ const CARS = [
   { id: 1764000000002, kind: "moto", name: "Honda SH 125", year: 2021, plate: "FX 19284", kw: 11, euro: 5, color: "#B91C1C",
     dl: { insurance: day(6), bollo: day(70) } },
 ];
-const SCREENS = ["welcome", "features", "setup", "notify", "home", "garage", "detail", "tools", "bollo", "insurance", "quote", "sos", "carta", "profile"];
+const SCREENS = ["welcome", "features", "setup", "notify", "home", "garage", "detail", "tools", "bollo", "insurance", "quote", "sos", "carta", "check", "profile"];
 let server, browser;
 before(async () => {
   server = await startServer();
@@ -94,6 +94,27 @@ test("car card: zoom, pick a code, flip, and the 10-step tour", async () => {
   assert.equal(await page.evaluate(() => state.carta.side), "b", "last step (revisione) is on the back");
   await tap("[data-ctour=end]");
   assert.equal(await page.locator("#cdock.on").count(), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("used-vehicle checklist: choose a type, tick items, open details, progress is saved", async () => {
+  const { page, errors } = await openApp("en");
+  await page.evaluate(() => { localStorage.removeItem("ki_check"); go("check"); });
+  const tap = (q) => page.evaluate((s) => document.querySelector(s).click(), q);
+  const count = () => page.locator(".ckrow").count();
+  await tap("[data-cktype=P]"); const car = await count();
+  await tap("[data-cktype=S]"); const scooter = await count();
+  assert.ok(car > scooter, "a car has more checks than a scooter");
+  assert.equal(await page.locator("[data-ckrow=cvt]").count(), 1, "scooters get the belt check");
+  assert.equal(await page.locator("[data-ckrow=coolant]").count(), 0, "scooters don't get the coolant check");
+  await tap("[data-ckdone=km]");
+  assert.match(await page.locator("#ckprog b").textContent(), /^1 of /);
+  await tap("[data-ckitem=stolen]");
+  assert.equal(await page.locator(".sheet.on .ckd h2").textContent(), "Not stolen");
+  await tap(".sheet.on [data-insheet]");
+  assert.ok(await page.evaluate(() => JSON.parse(localStorage.getItem("ki_check")).done.S.includes("stolen")));
+  assert.equal(await page.locator("[data-ckrow=stolen].on").count(), 1);
   assert.deepEqual(errors, []);
   await page.close();
 });

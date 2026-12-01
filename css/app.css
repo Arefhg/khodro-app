@@ -484,3 +484,71 @@ html.app .cdock{bottom:calc(64px + env(safe-area-inset-bottom))}
 .cfx .btn.tinted{height:44px;font-size:15.5px}
 .cnav{align-items:center}
 .cnav .cstep{flex:none;width:auto;text-align:center;padding:0 4px}
+
+/* ===== Used vehicle checklist – خرید دست‌دوم (js/check.js) ===== */
+.cktypes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cktype{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:16px;background:var(--card);
+  box-shadow:var(--shadow);font-size:13px;font-weight:700;color:var(--label2);border:2px solid transparent;transition:transform .15s}
+.cktype svg{width:40px;height:26px;color:var(--label3)}
+.cktype:active{transform:scale(.96)}
+.cktype.on{border-color:var(--green-text);color:var(--label)}
+.cktype.on svg{color:var(--green-text)}
+.ckprog{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.ckring{width:52px;height:52px;transform:rotate(-90deg);flex:none}
+.ckring circle{fill:none;stroke:var(--fill);stroke-width:6}
+.ckring circle.on{stroke:var(--green-text);stroke-linecap:round;transition:stroke-dashoffset .5s}
+.ckprog .t{flex:1}.ckprog .t b{display:block;font-size:17px}.ckprog .t small{color:var(--label2);font-size:13px}
+.ckreset{color:var(--tint-text);font-weight:700;font-size:14px;padding:8px}
+.cksecs{display:flex;flex-direction:column;gap:12px}
+.cksec{overflow:hidden}
+.cksh{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;text-align:start}
+.cksh .t{flex:1}.cksh .t b{display:block;font-size:16.5px}.cksh .t small{display:block;color:var(--label2);font-size:13px;line-height:1.6;margin-top:2px}
+.ckic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
+.ckic svg{width:20px;height:20px}
+[data-theme=dark] .ckic[style*="#0B0B0F"]{background:#3A3A3C!important}
+.ckcnt{font-size:13px;font-weight:700;color:var(--label2);background:var(--fill);border-radius:10px;padding:3px 8px}
+.cksec.full .ckcnt{background:rgba(26,127,75,.14);color:var(--green-text)}
+.cksh .chev{transition:transform .25s}
+.cksec.open .cksh .chev{transform:rotate(90deg)}
+[dir=rtl] .cksec.open .cksh .chev{transform:rotate(-90deg)}
+.ckbody{display:none;border-top:.5px solid var(--sep)}
+.cksec.open .ckbody{display:block}
+.ckrow{display:flex;align-items:center;border-bottom:.5px solid var(--sep);padding-inline-start:12px}
+.ckrow:last-child{border-bottom:0}
+.ckbox{width:30px;height:30px;border-radius:50%;border:2px solid var(--label3);display:grid;place-items:center;flex:none;color:transparent;transition:.2s}
+.ckbox svg{width:16px;height:16px}
+.ckrow.on .ckbox{background:var(--green-text);border-color:var(--green-text);color:#fff}
+.ckmain{flex:1;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;text-align:start;min-width:0}
+[dir=rtl] .ckmain{padding:10px 10px 10px 14px}
+.ckmain .t{flex:1;min-width:0}.ckmain .t b{display:block;font-size:15px}.ckmain .t small{display:block;color:var(--label2);font-size:12.5px;line-height:1.55;margin-top:2px}
+.ckrow.on .ckmain .t b{color:var(--label2);text-decoration:line-through;text-decoration-color:var(--label3)}
+.ckimg{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:var(--fill);display:grid;place-items:center}
+.ckimg.ph{background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c)}
+.ckimg.ph svg{width:26px;height:26px}
+.ckimg.big{width:100%;height:auto;aspect-ratio:16/10;border-radius:18px}
+.ckimg.big.ph svg{width:64px;height:64px}
+.ckcard{background:#F4F1E6;color:#1C2330;font:700 6px/1.2 system-ui;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  padding:6px;gap:3px;text-align:left;direction:ltr;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.ckcard i{font-style:normal;background:#003399;color:#FFCC00;width:12px;height:12px;display:grid;place-items:center;border-radius:2px}
+.ckcard b{color:#8E2430}.ckcard em{font-style:normal;color:#7A6F5A;font-family:ui-monospace,Menlo,monospace}
+.ckcard.big{font-size:15px;padding:22px;gap:10px}.ckcard.big i{width:30px;height:30px;font-size:16px;border-radius:5px}
+.ckflags{padding:6px 0}
+.ckflags button{display:flex;gap:10px;align-items:flex-start;width:100%;padding:9px 16px;text-align:start;font-size:14.5px;line-height:1.7}
+.ckflags span,.ckflag span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--tint);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:3px}
+.ckd{padding-top:8px}
+.ckd h2{font-size:22px;margin:14px 0 4px}
+.ckh{color:var(--label2);font-size:15px}
+.ckcredit{font-size:11.5px;color:var(--label2);margin-top:6px}
+.cksteps{padding-inline-start:22px;display:flex;flex-direction:column;gap:10px;font-size:15.5px;line-height:1.8}
+.cksteps li::marker{color:var(--green-text);font-weight:800}
+.ckflag{display:flex;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(207,42,47,.09);color:var(--tint-text);font-weight:600;font-size:15px;line-height:1.7}
+.ckd .btn svg{width:20px;height:20px}
+.cksrc{font-size:12.5px;color:var(--label2);margin:14px 0 4px}
+.ckbtns{display:flex;gap:10px;margin-top:12px}
+.ckbtns .btn{flex:1}
+.ckcred{font-size:12px;color:var(--label2);padding:4px 6px}
+.ckcred summary{cursor:pointer;font-weight:700;padding:6px 0}
+.ckcred a{color:var(--tint-text)}
+.ckbox .check,.ckd .btn .check{opacity:1;color:inherit;width:16px;height:16px}
+.ckd .btn .check{width:20px;height:20px}
+[lang=fa] .cksteps{list-style-type:persian}

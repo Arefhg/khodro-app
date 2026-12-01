@@ -2,6 +2,16 @@
 
 Newest first. What we did, and what we learned.
 
+## 1 Dec 2026 – new section: خرید دست‌دوم (used vehicle checklist)
+- Tools → خرید دست‌دوم. Choose the type (petrol/LPG, diesel, hybrid/electric, motorbike, scooter, 50 cc moped)
+  and get only the checks for it: 9 sections from "online at home" to "paying and signing", 62 items
+  (petrol car 52, scooter 43). Tick items (saved on the phone), tap for details: how to check, red flag, sources.
+- Content comes from my 13 research files in D:\Khodro Board (BUY CHECK LIST, BUY A USED MOTO, CHANGE OWNER).
+- Photos: not added yet. The Commons photo plan was blocked (this workspace can't reach Wikimedia; using
+  GitHub Actions to download them would go around that rule). Waiting for Aref: allow the 2 domains, use Chrome,
+  or his own photos. Each item already has a photo key; photos + credits go in data/check-photos.js.
+- Test added (28 tests).
+
 ## 1 Dec 2026 – new section: کارت ماشین (car card)
 - Tools → کارت ماشین. A drawn copy of the registration card (libretto / DU), same layout as the real one,
   with made-up data and a FAC-SIMILE mark.

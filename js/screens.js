@@ -180,6 +180,7 @@ function vTools(){
   // only tools that work (Apple rule 2.1: no "coming soon" placeholders). Add new ones here when they are ready.
   const T = [[tr("شماره‌های ضروری"),tr("اورژانس، امداد خودرو، ترافیک"),"#DC2626",I.phone,"sos"],
     [tr("حساب بولو"),tr("ماشین و موتور، همه‌ی منطقه‌ها"),"#E5383B",I.euro,"bollo"],
+    [CKT.title,CKT.toolsub,"#1A7F4B",I.list,"check"],
     [CT.title,CT.toolsub,"#B45309",I.card,"carta"],
     [tr("بیمه چنده؟"),tr("قیمت حدودی از آمار رسمی"),"#0A84FF",I.shield,"insurance"],
     [tr("خبرهای رسمی"),tr("از کانال تلگرام خودرو ایتالیا"),"#14B8A6",I.news,null,"https://t.me/khodro_italy"]];

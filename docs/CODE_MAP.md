@@ -19,6 +19,8 @@ js/                   the app, loaded in this order ↓
   news.js             reads data/news.json, draws the news box
   reminders.js        phone reminders (store apps only)
   screens.js          one function per screen: vHome(), vGarage(), vBollo()…
+  check-data.js       content of the used-vehicle checklist (generated from the Khodro Board research files)
+  check.js            the "خرید دست‌دوم" screen: type picker, sections, ticks, detail sheet (photos: data/check-photos.js)
   carta.js            the "کارت ماشین" screen: drawn card, zoom, flip, guided tour (sources: docs/CARTA_SOURCES.md)
   app.js              navigation + back button, taps/typing, saving, start   ← always last
 
