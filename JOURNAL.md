@@ -11,6 +11,12 @@ Newest first. What we did, and what we learned.
   GitHub Actions to download them would go around that rule). Waiting for Aref: allow the 2 domains, use Chrome,
   or his own photos. Each item already has a photo key; photos + credits go in data/check-photos.js.
 - Test added (28 tests).
+- Photos (same day): picked in Aref's Chrome on Wikimedia Commons – 384 candidates looked at, 48 chosen,
+  each checked large for watermarks, wrong subject and recognisable people (swapped: a mechanic's face,
+  people in the smoke photo, a disc *lock* instead of a brake, leaves instead of hail, a snowmobile manual).
+  Licences: CC0 / public domain / CC BY / CC BY-SA, credits in the app. vinframe and servicebook reuse
+  the vin / contract photos. The app loads them from upload.wikimedia.org; sw.js keeps a copy (offline).
+  Privacy page updated (phone connects to Wikimedia for the photos).
 
 ## 1 Dec 2026 – new section: کارت ماشین (car card)
 - Tools → کارت ماشین. A drawn copy of the registration card (libretto / DU), same layout as the real one,

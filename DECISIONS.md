@@ -57,3 +57,11 @@ Each decision: the date, what we chose, and why.
 - Why: a real card shows a real name, address and plate. A drawing with made-up data and a FAC-SIMILE mark
   shows the same layout safely, works in all 3 languages, can zoom/flip/highlight, and needs no image files.
 - The real paper colours are not confirmed, so the drawing is "similar", not an exact copy.
+
+## 1 Dec 2026 – Checklist photos: Wikimedia Commons, loaded from Wikimedia (not copied into the repo)
+- Why Commons: real photos, free licences, no watermarks; credits shown in the app.
+- Why loaded from Wikimedia: the build workspace can't reach Wikimedia, and downloading through another
+  route was not allowed. The phone loads the 960 px thumbnails directly; sw.js keeps a copy for offline.
+- Cost: the first view needs internet, and Wikimedia sees the phone's IP (written in privacy.html).
+- Later (before the store build, optional): copy the files into assets/check/ if the workspace can reach
+  Wikimedia, and change only the src lines in data/check-photos.js.
