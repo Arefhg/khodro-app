@@ -14,6 +14,9 @@ Last update: 23 Nov 2026
 - Icons are scaled up from 512 px: need a sharp 1024 px icon before publishing.
 - Real reminders added (local notifications). Only in the store apps; not yet tested on a real phone.
 
+## Car card (1 Dec 2026)
+- Tools → کارت ماشین: interactive guide to the registration card (libretto / DU) in fa/it/en.
+
 ## Quality (25 Nov 2026)
 - 26 automatic tests (`npm test`), run by GitHub on every push.
 - Back navigation, "I paid it", urgency colors, accessible contrast, news from `data/news.json`.

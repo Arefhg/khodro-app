@@ -52,3 +52,8 @@ Each decision: the date, what we chose, and why.
 - How: cut at the existing section titles; plain `<script>` files in a fixed order.
 - Not chosen: ES modules / a bundler (Vite). It would need import/export in every file and a
   build step before every test; not worth it at this size. Can be done later if the app grows.
+
+## 1 Dec 2026 – Car card is a drawing, not a photo of a real card
+- Why: a real card shows a real name, address and plate. A drawing with made-up data and a FAC-SIMILE mark
+  shows the same layout safely, works in all 3 languages, can zoom/flip/highlight, and needs no image files.
+- The real paper colours are not confirmed, so the drawing is "similar", not an exact copy.

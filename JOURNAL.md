@@ -2,6 +2,17 @@
 
 Newest first. What we did, and what we learned.
 
+## 1 Dec 2026 – new section: کارت ماشین (car card)
+- Tools → کارت ماشین. A drawn copy of the registration card (libretto / DU), same layout as the real one,
+  with made-up data and a FAC-SIMILE mark.
+- Tap a part → it zooms in. Tap a code → it lights up, the explanation opens in a panel above the tab bar.
+  Front/Back flips the card. "Show me step by step": 10-step tour (plate, date, owner, model, VIN, kW,
+  Euro class, tyres, DU box, revisione).
+- 37 fields explained in fa/it/en (108 new texts). Sources: docs/CARTA_SOURCES.md.
+- Test added (27 tests now).
+- Learned: the explanation under a tall card was out of sight; pinning it above the tab bar and scrolling
+  the card so the code sits above it fixed that.
+
 ## 25 Nov 2026 (night) – split the big file
 - index.html (1,510 lines) → index.html (64) + css/app.css + 8 files in js/. No code inside changed.
 - Checked: 26 tests pass, and 20 screens are pixel-identical before/after.

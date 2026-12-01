@@ -19,6 +19,7 @@ js/                   the app, loaded in this order ↓
   news.js             reads data/news.json, draws the news box
   reminders.js        phone reminders (store apps only)
   screens.js          one function per screen: vHome(), vGarage(), vBollo()…
+  carta.js            the "کارت ماشین" screen: drawn card, zoom, flip, guided tour (sources: docs/CARTA_SOURCES.md)
   app.js              navigation + back button, taps/typing, saving, start   ← always last
 
 tests/                npm test – GitHub runs it on every push

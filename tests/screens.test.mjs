@@ -12,7 +12,7 @@ const CARS = [
   { id: 1764000000002, kind: "moto", name: "Honda SH 125", year: 2021, plate: "FX 19284", kw: 11, euro: 5, color: "#B91C1C",
     dl: { insurance: day(6), bollo: day(70) } },
 ];
-const SCREENS = ["welcome", "features", "setup", "notify", "home", "garage", "detail", "tools", "bollo", "insurance", "quote", "sos", "profile"];
+const SCREENS = ["welcome", "features", "setup", "notify", "home", "garage", "detail", "tools", "bollo", "insurance", "quote", "sos", "carta", "profile"];
 let server, browser;
 before(async () => {
   server = await startServer();
@@ -72,5 +72,28 @@ test("back button goes back one screen, and closes an open form first", async ()
   await page.click("[data-edit]");
   await page.goBack();
   assert.equal(await page.locator(".sheet.on").count(), 0); assert.equal(await page.evaluate(() => current), "detail");
+  await page.close();
+});
+
+test("car card: zoom, pick a code, flip, and the 10-step tour", async () => {
+  const { page, errors } = await openApp("fa");
+  await page.evaluate(() => go("carta"));
+  const tap = (q) => page.evaluate((s) => document.querySelector(s).click(), q);
+  await tap(".csheet[data-side=f] [data-cq='2']");
+  assert.equal(await page.evaluate(() => state.carta.q), 2);
+  await tap(".csheet[data-side=f] [data-cf=P2]");
+  assert.equal(await page.locator("#cdock.on .ccode").textContent(), "P.2");
+  assert.equal(await page.locator(".cf.hl").count(), 1);
+  await tap("[data-cside=b]");
+  assert.equal(await page.evaluate(() => [state.carta.side, state.carta.q, state.carta.sel].join()), "b,0,");
+  assert.ok(await page.locator(".cstage.flipped").count());
+  await tap("[data-ctour=start]");
+  const seen = [];
+  for (let i = 0; i < 10; i++) { seen.push(await page.evaluate(() => state.carta.sel)); if (i < 9) await tap("[data-ctour=next]"); }
+  assert.deepEqual(seen, await page.evaluate(() => CTOUR));
+  assert.equal(await page.evaluate(() => state.carta.side), "b", "last step (revisione) is on the back");
+  await tap("[data-ctour=end]");
+  assert.equal(await page.locator("#cdock.on").count(), 0);
+  assert.deepEqual(errors, []);
   await page.close();
 });
