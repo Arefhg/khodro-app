@@ -1,7 +1,8 @@
 # Code map – where everything lives
 
 ```
-index.html            the page: meta tags, the phone frame, and the list of scripts (≈60 lines)
+site/index.html       the website (one file, fa/it/en) → /khodro-app/site/
+index.html            the app page: meta tags, the phone frame, and the list of scripts (≈60 lines)
 css/app.css           every style. Colors and sizes are variables at the top (--tint, --label…)
 
 i18n/                 languages

@@ -1,6 +1,6 @@
 # Status
 
-Last update: 23 Nov 2026
+Last update: 18 Dec 2026
 
 ## Where we are
 - Version 0.3 is live on GitHub Pages and installed on Aref's iPhone.
@@ -14,6 +14,12 @@ Last update: 23 Nov 2026
 - Icons are scaled up from 512 px: need a sharp 1024 px icon before publishing.
 - Real reminders added (local notifications). Only in the store apps; not yet tested on a real phone.
 
+## Website (18 Dec 2026)
+- New: `site/index.html` → https://arefhg.github.io/khodro-app/site/ – design "A+" (clean, colourful, animated).
+- Persian, Italian and English (switch at the top; also `?lang=it`), light/dark mode, works on phones.
+- Animations stop for people who turn off motion. No outside files: uses the app's own Vazirmatn font.
+- Footer: "© 2026 Khodro Italy". 4 tests check it (32 tests in total).
+
 ## Used vehicle checklist (1 Dec 2026)
 - Tools → خرید دست‌دوم: 6 vehicle types, 62 checks, ticks saved, 48 real photos (Wikimedia Commons, credited).
 
@@ -21,7 +27,7 @@ Last update: 23 Nov 2026
 - Tools → کارت ماشین: interactive guide to the registration card (libretto / DU) in fa/it/en.
 
 ## Quality (25 Nov 2026)
-- 26 automatic tests (`npm test`), run by GitHub on every push.
+- 32 automatic tests (`npm test`; 26 on 25 Nov), run by GitHub on every push.
 - Back navigation, "I paid it", urgency colors, accessible contrast, news from `data/news.json`.
 
 ## Languages (25 Nov 2026)

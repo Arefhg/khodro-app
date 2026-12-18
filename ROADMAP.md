@@ -24,6 +24,11 @@
 - News feed from khodro-news-bot.
 - App Store rules and publishing.
 
+## Website
+- Choose a design (10 car-part ideas + A/B/C on the design canvas). ✅ A+ chosen (18 Dec 2026)
+- Build it in 3 languages in `site/`. ✅
+- Later: own domain name, real store badges once the apps are live, screenshots of the real app.
+
 ## Later ideas (from Aref's existing material, not planned yet)
 - Used-car buying checklist, revisione, passaggio di proprietà fees,
   diesel limit maps, used-car prices, traffic fines.

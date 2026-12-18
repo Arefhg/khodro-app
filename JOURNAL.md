@@ -2,6 +2,17 @@
 
 Newest first. What we did, and what we learned.
 
+## 18 Dec 2026 – the website
+- Looked at 3 templates (A clean, B Italian bold, C dark) and 10 car-part ideas (speedometer, headlights,
+  wheel, garage, plate, gear shift, road signs, engine blueprint, warning lights, motorway sign).
+- Aref picked A with more colours and animation ("A+"). Built it as `site/index.html` in fa/it/en.
+- Animations: moving colour clouds, floating phone, filling bollo ring, sliding text, scrolling feature strip,
+  cards rising in a wave, hover lifts. All off with "reduce motion".
+- Checked on phone and desktop sizes, light and dark: moved the floating labels that covered the phone
+  screen, and kept the coloured last words of the headline on one line.
+- Learned: in Italian/English the page turns left-to-right, so things placed "on the right" move. Using
+  start/end (inset-inline-start) instead of left/right makes one layout work for both directions.
+
 ## 1 Dec 2026 – new section: خرید دست‌دوم (used vehicle checklist)
 - Tools → خرید دست‌دوم. Choose the type (petrol/LPG, diesel, hybrid/electric, motorbike, scooter, 50 cc moped)
   and get only the checks for it: 9 sections from "online at home" to "paying and signing", 62 items

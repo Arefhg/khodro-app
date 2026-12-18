@@ -65,3 +65,11 @@ Each decision: the date, what we chose, and why.
 - Cost: the first view needs internet, and Wikimedia sees the phone's IP (written in privacy.html).
 - Later (before the store build, optional): copy the files into assets/check/ if the workspace can reach
   Wikimedia, and change only the src lines in data/check-photos.js.
+
+## 18 Dec 2026 – Website lives in site/ of this repo
+- Why: no new repo to create; GitHub Pages already serves this repo, so it is live at
+  arefhg.github.io/khodro-app/site/ on the next push. The app stays at the main address.
+- One file (`site/index.html`), inline CSS and a little JavaScript, no build step – same rules as the app.
+- Uses `../fonts/Vazirmatn-Variable.woff2`: no Google Fonts, so no outside requests (privacy).
+- Not chosen: a separate repo (cleaner address, but more to set up). An own domain can point here later.
+- Footer shows "© 2026 Khodro Italy" only (Aref's choice). copy-web.mjs does not copy site/ into the store apps.
