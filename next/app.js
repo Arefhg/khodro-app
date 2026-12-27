@@ -110,7 +110,7 @@ function vHome(){
       <div class="art">${CAR("#FF3B5C")}</div>
       <h3>${tr("گاراژت خالیه")}</h3>
       <p>${tr("ماشین یا موتورت رو اضافه کن تا بولو، بیمه و رویزیونه رو برات بشمریم.")}</p>
-      <button class="btn brand tap" data-add>${sx(I.plus)}${tr("+ اضافه کردن ماشین یا موتور")}</button></div>`;
+      <button class="btn brand tap" data-add>${tr("+ اضافه کردن ماشین یا موتور")}</button></div>`;
   } else {
     const n = first.n, C = 2 * Math.PI * 56, pct = cycleLeft(first.k, n);
     hero = `<div class="hero ${status(n)}">
@@ -165,7 +165,7 @@ function vGarage(){
   return `<div class="top"><div><div class="d">${FA(state.cars.length)} ${tr("وسیله ·")} ${tr(state.region)}</div><h1>${tr("گاراژ من")}</h1></div>
       <button class="round brand tap" data-add aria-label="${tr("ماشین جدید")}">${sx(I.plus)}</button></div>
     <div class="wallet stagger">${state.cars.map(vCard).join("")}</div>
-    <button class="addcard tap" data-add>${sx(I.plus).replace("<svg", '<svg width="20" height="20"')}${tr("+ اضافه کردن ماشین یا موتور")}</button>`;
+    <button class="addcard tap" data-add>${tr("+ اضافه کردن ماشین یا موتور")}</button>`;
 }
 
 function vCar(id){
