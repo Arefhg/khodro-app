@@ -184,7 +184,8 @@ function vSos(){
   const row = ([n, d, lang, flag], i) => `<div class="sos" style="--i:${i}"><div class="grow"><b class="num">${n}</b><p>${d}</p><small>${tr("زبان:")} ${lang}</small></div>
     ${flag === "nocall" ? "" : `<a class="call tap" href="tel:${n.replace(/[^+\d]/g, "")}" aria-label="${tr("تماس با")} ${n}">${sx(I.phone)}</a>`}</div>`;
   return `${head(tr("شماره‌های ضروری"), tr("همه‌ی شماره‌هایی که تو جاده لازم داری. روی دکمه‌ی سبز بزن تا زنگ بزنی."))}
-    <a class="sos-hero tap" href="tel:112"><span class="pulse"></span><b class="num">112</b><span class="grow">${tr("تصادف، آتش، زخمی یا خطر؟")}<br>${tr("اول این شماره.")}</span><span class="go">${tr("تماس")}</span></a>
+    <a class="hazard tap" href="tel:112" aria-label="${tr("تماس")} 112"><span class="hz"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 6 L94 84 H6 Z"/><path d="M50 30 L72 70 H28 Z"/></svg></span>
+      <span class="grow"><b class="num">112</b><span>${tr("تصادف، آتش، زخمی یا خطر؟")} ${tr("اول این شماره.")}</span></span><span class="go">${tr("تماس")}</span></a>
     ${SOS.map(([h, sub, items]) => `<div class="h2"><h2 class="ih">${h.replace("<svg", '<svg aria-hidden="true" width="20" height="20"')}</h2>${sub ? `<small class="muted">${sub}</small>` : ""}</div>
       <div class="card list stagger">${items.map(row).join("")}</div>`).join("")}
     <div class="card tip">${sx(I.bulb).replace("<svg", '<svg width="22" height="22" style="flex:none;color:var(--orange)"')}<span><b>${tr("قانون ساده:")}</b> ${tr("تصادف، آتش، زخمی یا خطر: ۱۱۲ · خرابی ماشین: ۸۰۳.۱۱۶ · اطلاعات ترافیک: ۱۵۱۸")}</span></div>
@@ -348,9 +349,10 @@ const dots = (i) => `<div class="dots">${OB.map((_, j) => `<i class="${j === i ?
 function vWelcome(){
   return `<div class="ob"><span class="obg"></span>
     <div class="seg langs"><i></i>${I18N.LANGS.map((l) => `<button lang="${l}" class="${l === I18N.lang ? "on" : ""}" data-lang="${l}">${I18N.NAMES[l]}</button>`).join("")}</div>
-    <div class="grow center"><div class="logo">${CAR("#FF3B5C")}</div>
-      <h1>${tr("خودرو ایتالیا")}</h1><p>${tr("هر چی درباره‌ی ماشین و موتور تو ایتالیا")}<br>${tr("لازم داری، ساده و فارسی.")}</p></div>
-    ${dots(0)}<button class="btn brand tap" data-ob="features">${tr("شروع کنیم")}</button><button class="btn plain tap" data-obdone>${tr("فعلاً رد شو")}</button></div>`;
+    <div class="grow center"><h1>${tr("خودرو ایتالیا")}</h1><p>${tr("هر چی درباره‌ی ماشین و موتور تو ایتالیا")}<br>${tr("لازم داری، ساده و فارسی.")}</p>
+      <div class="ignition">${gauge({ v: 0, max: 8, id: "obg", labels: 4 })}
+        <button class="start tap" data-start><span>${tr("شروع کنیم")}</span></button></div></div>
+    ${dots(0)}<button class="btn plain tap" data-obdone>${tr("فعلاً رد شو")}</button></div>`;
 }
 function vFeatures(){
   const F = [["#FF3B5C", I.euro, tr("بولوت رو بدون دردسر حساب کن"), tr("بگو ماشینت چند کیلوواته و کجا زندگی می‌کنی، بقیه‌ش با ما.")],
@@ -438,6 +440,12 @@ document.addEventListener("click", (e) => {
   if (b("data-ckreset")) { const r = b("data-ckreset"); if (r.dataset.sure) { CK.done[CK.type] = []; ckSave(); return render("none"); } r.dataset.sure = 1; r.textContent = tr("دوباره بزن تا حذف بشه"); return; }
   /* welcome */
   if ((x = b("data-ob"))) return obGo(x.dataset.ob);
+  if ((x = b("data-start"))) {          // engine start: the needle sweeps up and back, then the app opens
+    x.classList.add("on"); const nd = $("#obg .needle");
+    if (REDUCED) return obGo("features");
+    nd.classList.add("sweep"); nd.style.transform = `rotate(${GA}deg)`;
+    setTimeout(() => { nd.style.transform = `rotate(${-GA}deg)`; }, 650);
+    return setTimeout(() => obGo("features"), 1350); }
   if ((x = b("data-veh"))) { state.vehicle = x.dataset.veh; return pick(x, "veh"); }
   if ((x = b("data-oreg"))) { state.region = state.bollo.region = x.dataset.oreg; return pick(x, "oreg"); }
   if ((x = b("data-obdone"))) { if (x.dataset.notifyOk) { state.notify = x.dataset.notifyOk === "1"; if (state.notify && LN()) LN().requestPermissions().catch(() => {}); } return obDone(); }

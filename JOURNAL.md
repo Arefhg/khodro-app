@@ -2,6 +2,14 @@
 
 Newest first. What we did, and what we learned.
 
+## 27 Dec 2026 – the dashboard design
+- Feedback: "it's the same design as before" – true for Home: same structure, new colours. Lesson: a new design
+  needs a new idea, not new paint. Showed 3 really different Home screens first, then built the chosen one.
+- Built: speedometer and mini gauges with needles that swing in, warning lights with a "bulb check", a rev
+  counter for kW, an odometer whose digits roll, a blinking hazard button, an engine start button.
+- Fixed after screenshots: the big number sat on the needle's centre; dark cars vanished on the dark floor
+  (they now get a light glow).
+
 ## 27 Dec 2026 – the new app, steps 2 and 3
 - Moved every remaining screen into the new design: Insurance, the 5-step quote, Emergency numbers, Car card,
   Used-car checklist, and new animated Welcome screens (language, features, car or motorbike + region, reminders).

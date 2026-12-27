@@ -8,6 +8,14 @@ Last update: 27 Dec 2026
 - Phase 1 (redesign) has started. Three design directions are in `design/directions.html`.
   Waiting for Aref to choose one.
 
+## New app – night dashboard design (27 Dec 2026)
+- Aref said the new app looked too much like the old one; out of 3 new directions he chose "1 · dashboard".
+- Now: always dark like a car at night. Home = speedometer (needle = days to the next deadline, red/amber/green
+  zones) + warning lights for insurance, bollo, revisione (all light up for a moment at start, like a real car).
+  Car page = one gauge per deadline. Bollo = rev counter for kW + rolling odometer for the euro total.
+  Emergency = blinking hazard button. Welcome = engine start button (the needle sweeps). Tab bar lights up orange.
+- The light/dark choice in Settings was removed (the dashboard is always dark).
+
 ## New app (27 Dec 2026) – preview, all screens done
 - Steps 2 and 3 done the same day: Insurance (estimate, real prices, class simulator, coverages), Insurance quote
   (5 steps), Emergency numbers, Car card (drawn card, zoom, flip, tour), Used-car checklist, Welcome screens

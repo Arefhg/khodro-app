@@ -91,3 +91,11 @@ Each decision: the date, what we chose, and why.
 - Page style names have a prefix (pg-tools, pg-sos…), because plain names clashed with existing styles.
 - When the new app replaces the old one: remove index.html's demo frame, css/app.css, js/screens.js, js/app.js,
   js/carta.js, js/check.js, and move next/ to the main address.
+
+## 27 Dec 2026 – New app design: night car dashboard
+- The first new design kept the old layout (greeting, red card, list), so it did not feel new. Aref chose the
+  dashboard direction from 3 mock-ups (dashboard, road, car-first).
+- Always dark: a dashboard at night is the idea, and one theme is simpler to keep right. Light mode removed.
+- next/dash.css is loaded last and holds the dashboard parts (gauge, lamps, odometer, hazard, ignition) plus the
+  dark version of panels from app.css/parts.css. Later clean-up: fold the overrides into app.css/parts.css.
+- Gauges are SVG drawn by one function, gauge() in next/app.js; days use a 0–60 scale (red ≤14, amber ≤45).

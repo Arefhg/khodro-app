@@ -12,10 +12,11 @@
   --r:22px;--tabh:72px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
   color-scheme:light;
 }
-:root[data-theme=dark]{
-  --bg:#0F0C1F;--card:#1C1838;--card2:#252047;--ink:#F4F1FF;--soft:#C9C3E6;--muted:#8F88B8;--line:#2E2858;
-  --glass:rgba(28,24,56,.72);--shadow:0 10px 30px rgba(0,0,0,.35);--shadow2:0 24px 60px rgba(0,0,0,.5);
-  --ok:#3DDC97;--warn:#FFB547;--bad:#FF5C77;color-scheme:dark;
+:root[data-theme=dark]{   /* night dashboard: the only theme of the new app */
+  --bg:#07070D;--card:#12111D;--card2:#1C1A2B;--ink:#EEEBF8;--soft:#AAA5C6;--muted:#716C91;--line:#262439;
+  --glass:rgba(14,13,23,.86);--shadow:0 0 0 1px #1E1C30;--shadow2:0 24px 60px rgba(0,0,0,.6);
+  --brand:linear-gradient(135deg,#FF8A1F,#FF4D2E);--orange:#FF8A1F;
+  --ok:#3DDC97;--warn:#FFC233;--bad:#FF4D6A;color-scheme:dark;
 }
 
 /* ---------- base ---------- */

@@ -65,7 +65,7 @@ test("new app: first start shows the welcome screens, then Home", async () => {
   const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
   await page.addInitScript(() => { if (!sessionStorage.t) { sessionStorage.t = 1; localStorage.setItem("ki_lang", "fa"); } });
   await page.goto(server.url + "next/");
-  await page.click('[data-ob="features"]'); await page.click('[data-ob="setup"]');
+  await page.click("[data-start]"); await page.click('[data-ob="setup"]');   // engine start opens the next screen
   await page.click('[data-veh="moto"]'); await page.click('[data-oreg="لاتزیو"]');
   await page.click('[data-ob="notify"]'); await page.click('[data-notify-ok="0"]');
   assert.equal(await page.locator(".pg-home").count(), 1);

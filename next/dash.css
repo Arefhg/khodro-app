@@ -1,0 +1,157 @@
+/* Khodro Italy – the night dashboard look (Aref chose it on 27 Dec 2026).
+   Loaded last: gauges, warning lights, odometer, hazard button, engine start, and the dashboard version
+   of the panels drawn in app.css / parts.css. Colours come from :root[data-theme=dark] in app.css. */
+
+/* ---------- gauge (speedometer / rev counter) ---------- */
+.gauge{position:relative;width:100%;max-width:280px;margin:0 auto}
+.gauge svg{width:100%;height:auto;overflow:visible}
+.gauge .track{fill:none;stroke:#1D1B2E;stroke-width:10;stroke-linecap:round}
+.gauge .zone{fill:none;stroke-width:10;stroke-linecap:butt;opacity:.9}
+.gauge .tk{stroke:#4A4668;stroke-width:1.5}
+.gauge .tk.big{stroke:#C9C4E6;stroke-width:3}
+.gauge .tl{fill:#8E89AE;font:600 11px Vazirmatn,system-ui;text-anchor:middle}
+.gauge .needle{transform-box:view-box;transform-origin:100px 100px;transition:transform 1.6s cubic-bezier(.3,1.35,.4,1)}
+.gauge .needle path{fill:var(--orange);filter:drop-shadow(0 0 6px rgba(255,138,31,.8))}
+.gauge .needle.live{transition-duration:.35s}
+.gauge .needle.sweep{transition:transform .6s cubic-bezier(.5,0,.3,1)}
+.gauge .hub{fill:#2A2840;stroke:var(--orange);stroke-width:3;r:7}
+.gauge .gv{position:absolute;inset-inline:0;top:68%;display:flex;flex-direction:column;align-items:center;line-height:1}
+.gauge .gv b{font-size:46px;font-weight:300;color:#fff;text-shadow:0 0 18px rgba(255,138,31,.45)}
+.gauge .gv span{font-size:12.5px;color:var(--soft);font-weight:700;margin-top:4px}
+.gauge.mini .gv{top:66%}.gauge.mini .gv b{font-size:26px;font-weight:400}.gauge.mini .gv span{font-size:11px}
+.gauge.mini .tk{stroke-width:1.2}.gauge.mini .tk.big{stroke-width:2.2}
+.gauge.mini .hub{r:6}
+
+/* ---------- home: the dashboard panel ---------- */
+.dash{position:relative;padding:20px 16px 16px;border-radius:32px;background:radial-gradient(80% 60% at 50% 30%,#1A1730 0%,#0C0B15 70%);box-shadow:0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.04)}
+.dash .gauge{max-width:270px}
+.dash .dtxt{text-align:center;margin-top:-4px}
+.dash .k{font-size:12.5px;color:var(--orange);font-weight:800}
+.dash h3{margin:4px 0 2px;font-size:20px;font-weight:900}
+.dash .date{font-size:13.5px;color:var(--muted)}
+.dash .acts{display:flex;gap:10px;margin-top:14px}
+.dash .acts .btn{padding:13px;font-size:15px}
+.lamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.lamp{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.lamp .lc{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#3A3755;border:2px solid #24223A;transition:color .5s,border-color .5s,box-shadow .5s}
+.lamp .lc svg{width:22px;height:22px}
+.lamp b{font-size:12.5px;color:var(--muted)}
+.lamp small{font-size:11.5px;color:var(--muted);font-weight:700}
+.lamp.red .lc,.lamp.test .lc{color:var(--bad);border-color:var(--bad);box-shadow:0 0 16px rgba(255,77,106,.55),inset 0 0 10px rgba(255,77,106,.3)}
+.lamp.amber .lc{color:var(--warn);border-color:var(--warn);box-shadow:0 0 16px rgba(255,194,51,.45),inset 0 0 10px rgba(255,194,51,.25)}
+.lamp.test .lc{color:#fff;border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.5)}
+.lamp.red b,.lamp.red small{color:var(--bad)}.lamp.amber b,.lamp.amber small{color:var(--warn)}
+.lamp.red .lc{animation:blink 1.6s 1.2s ease-in-out 3}
+@keyframes blink{50%{box-shadow:0 0 4px rgba(255,77,106,.2);opacity:.6}}
+
+/* trip computer rows */
+.trow{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.trow .ic{background:transparent!important;border:2px solid currentColor;width:38px;height:38px}
+.trow .left b{font-weight:300;font-size:24px}
+.quick a{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.quick .ic{background:transparent!important;border:2px solid #3DDC97;color:#3DDC97}
+.news a{background:var(--card)!important;color:var(--ink);box-shadow:0 0 0 1px var(--line);border-top:3px solid var(--orange)}
+.news a span{color:var(--orange);opacity:1}
+.empty{background:radial-gradient(70% 60% at 50% 40%,#1A1730,#0C0B15)}
+.round{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.round.brand{box-shadow:0 0 18px rgba(255,138,31,.45)}
+.h2 a,.h2 button{color:var(--orange)}
+
+/* tab bar: like a car's centre console, the active button lights up */
+.tabbar{background:rgba(12,11,20,.9);border-color:#232138;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.tabbar .hl{background:none;box-shadow:none}
+.tabbar .hl::after{content:"";position:absolute;top:2px;left:50%;width:26px;height:4px;margin-left:-13px;border-radius:99px;background:var(--orange);box-shadow:0 0 12px 2px rgba(255,138,31,.7)}
+.tabbar button{color:#5D5880}
+.tabbar button.on{color:var(--orange);text-shadow:0 0 12px rgba(255,138,31,.5)}
+.tabbar button.on svg{filter:drop-shadow(0 0 6px rgba(255,138,31,.6))}
+
+/* ---------- garage: cars on a dark floor, lit by their own colour ---------- */
+.vcard{background:radial-gradient(70% 55% at 75% 100%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 70%),linear-gradient(180deg,#171526,#0D0C16);box-shadow:0 0 0 1px var(--line),0 -8px 24px rgba(0,0,0,.5)}
+.vcard .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.vcard .art{filter:drop-shadow(0 10px 18px color-mix(in srgb,var(--c1) 60%,transparent))}
+.addcard{border-color:#2A2840;color:var(--muted)}
+
+/* car page */
+.dhero{background:radial-gradient(70% 55% at 50% 72%,color-mix(in srgb,var(--c1) 50%,transparent),transparent 70%),linear-gradient(180deg,#14121F,#07070D)}
+.dhero .art{filter:drop-shadow(0 16px 22px color-mix(in srgb,var(--c1) 70%,transparent))}
+.dhero .bar .round{background:rgba(255,255,255,.08)}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.dg1{position:relative;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.dg1 .ic{position:absolute;top:10px;inset-inline-start:10px}
+.dg1 .nm{font-size:15px}
+.dg1 .gauge{max-width:150px;margin-top:2px}
+.dg1 small{font-size:12px;color:var(--muted)}
+.dg1 .done{align-self:center;margin-top:6px;background:transparent;border:1px solid var(--line);color:var(--orange)}
+.spec{background:var(--card)}
+.spec b{font-weight:400}
+
+/* ---------- bollo: rev counter + odometer ---------- */
+.kw .gauge{max-width:220px;margin-top:8px}
+.kwv{margin-top:-6px}
+.kwv .n b{font-weight:300;font-size:46px}
+.kwv .step{background:var(--card2);color:var(--orange)}
+.result,.result.blue{background:linear-gradient(180deg,#0E0D17,#0A0912);box-shadow:0 0 0 1px var(--line),inset 0 0 40px rgba(255,138,31,.06)}
+.result .k{color:var(--orange)}
+.result .ring{border-color:rgba(255,138,31,.08)}
+.result .lines{border-color:var(--line);color:var(--soft)}
+.result .btn.light{background:var(--brand);color:#fff}
+.odo{display:inline-flex;align-items:center;gap:3px;direction:ltr}
+.odo .dg{display:inline-block;width:30px;height:46px;overflow:hidden;border-radius:7px;background:#05050A;box-shadow:inset 0 0 0 1px #2A2840,inset 0 8px 10px rgba(0,0,0,.7),inset 0 -8px 10px rgba(0,0,0,.7)}
+.odo .dg>span{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.25,1.2,.4,1)}
+.odo .dg i{font-style:normal;height:46px;line-height:46px;text-align:center;font-size:30px;font-weight:600;color:#fff}
+.odo .sp{font-size:30px;font-weight:700;color:var(--orange);margin:0 1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.chips button.on{background:var(--orange);color:#14112B;box-shadow:0 0 14px rgba(255,138,31,.45)}
+input[type=range]{background:linear-gradient(to var(--to,left),#FF8A1F,#FF4D2E var(--p,30%),#1C1A2B var(--p,30%))}
+input[type=range]::-webkit-slider-thumb{background:#0C0B15;border-color:var(--orange);box-shadow:0 0 12px rgba(255,138,31,.7)}
+.seg{background:#0C0B15;box-shadow:0 0 0 1px var(--line)}
+.seg i{background:var(--card2);box-shadow:0 0 0 1px #3A3755}
+.seg button.on{color:var(--orange)}
+
+/* ---------- tools: dark panels with a coloured light ---------- */
+.tool{background:linear-gradient(160deg,#16142A,#0D0C16)!important;box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+.tool .ti{background:transparent;border:2px solid var(--c);color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent)}
+.tool .deco{background:radial-gradient(circle,color-mix(in srgb,var(--c) 35%,transparent),transparent 70%)}
+.tool span:not(.ti):not(.deco){color:var(--soft)}
+.cta{background:linear-gradient(160deg,#16142A,#0D0C16);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+.cta .ic{border:2px solid #4C9BFF;color:#4C9BFF;background:transparent}
+.cta .chev{color:var(--muted)}
+
+/* ---------- emergency: hazard button ---------- */
+.hazard{display:flex;align-items:center;gap:14px;padding:18px;border-radius:28px;background:linear-gradient(180deg,#1A0E14,#0D0709);box-shadow:0 0 0 1px #3A1822,0 0 30px rgba(255,77,106,.18)}
+.hazard .hz{width:74px;height:74px;border-radius:20px;background:#E0243F;display:grid;place-items:center;flex:none;animation:hazard 1.1s steps(1) infinite}
+.hazard .hz svg{width:48px;height:44px}
+.hazard .hz path{fill:none;stroke:#fff;stroke-width:7;stroke-linejoin:round}
+@keyframes hazard{0%{background:#E0243F;box-shadow:0 0 26px rgba(255,77,106,.9)}50%{background:#5A101C;box-shadow:none}}
+.hazard b{display:block;font-size:44px;font-weight:300;line-height:1;color:#fff}
+.hazard .grow span{font-size:13.5px;color:var(--soft);line-height:1.7}
+.hazard .go{background:var(--bad);color:#fff;padding:12px 16px;border-radius:16px;font-weight:900}
+.sos .call{background:transparent;border:2px solid var(--ok);color:var(--ok);box-shadow:0 0 12px rgba(61,220,151,.35)}
+
+/* ---------- welcome: engine start ---------- */
+.ignition{position:relative;width:270px;margin:26px auto 0}
+.ignition .gauge .gv{display:none}
+.start{position:absolute;left:50%;top:58%;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#2A2840,#0C0B15);border:3px solid #3A3755;box-shadow:0 0 0 6px #0C0B15,0 0 0 8px #262439,0 10px 30px rgba(0,0,0,.6);
+  color:var(--orange);font-weight:900;font-size:15px;transition:box-shadow .3s,border-color .3s}
+.start span{display:block;padding:0 10px;line-height:1.4}
+.start::before{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid rgba(255,138,31,.25);animation:ready 2s ease-in-out infinite}
+@keyframes ready{50%{border-color:rgba(255,138,31,.75);box-shadow:0 0 18px rgba(255,138,31,.4)}}
+.start.on{border-color:var(--orange);box-shadow:0 0 0 6px #0C0B15,0 0 0 8px var(--orange),0 0 40px rgba(255,138,31,.7)}
+.ob .obg{background:radial-gradient(60% 40% at 50% 15%,rgba(255,138,31,.16),transparent 70%)}
+.bellbox{background:transparent;border:3px solid var(--warn);color:var(--warn);box-shadow:0 0 24px rgba(255,194,51,.45)}
+.feat .ic,.cksh .ic,.list .ic.sm{box-shadow:0 0 12px rgba(0,0,0,.4)}
+.choice .on{border-color:var(--orange)}.choice .on svg{color:var(--orange)}
+.dots i.on{background:var(--orange);box-shadow:0 0 10px rgba(255,138,31,.6)}
+.regions .check{color:var(--orange)}
+
+/* small fixes for dark panels */
+.btn.soft{background:var(--card2)}
+.qprog i{box-shadow:0 0 10px rgba(255,138,31,.6)}
+.qsteps .on{color:var(--orange)}
+.cktype.on{border-color:var(--orange)}.cktype.on svg{color:var(--orange)}
+.ckprog .ckring circle.on{stroke:var(--orange)}
+.ckrow.on .ckbox{background:var(--orange);border-color:var(--orange)}
+.switch.on{background:var(--orange)}
+.badge{background:#24223A}
+@media (min-width:900px){body{background:radial-gradient(40% 50% at 50% 30%,rgba(255,138,31,.12),transparent 70%),#050509}#app{box-shadow:0 0 0 10px #000,0 0 0 11px #2A2840,var(--shadow2)}}

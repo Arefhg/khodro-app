@@ -5,6 +5,7 @@ next/                 the NEW app (preview at /khodro-app/next/): new design, sa
   index.html          loads ../i18n, ../data, the engine in ../js (core, insurance, bollo, state, reminders, *-data), then app.js, more.js, start.js
   app.css             the new design (colours at the top, light + dark)
   parts.css           insurance, quote, emergency, car card, checklist, welcome, desktop frame
+  dash.css            the night-dashboard look (loaded last): gauges, warning lights, odometer, hazard, ignition
   app.js              core: saving, helpers, animations, navigation; screens vHome, vGarage, vCar, vBollo, vTools, vMe
   more.js             screens vInsurance, vQuote, vSos, vCarta, vCheck, welcome screens (+ their taps)
   start.js            starts the app (welcome screens on the first start)

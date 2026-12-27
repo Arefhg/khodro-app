@@ -16,15 +16,8 @@ function restore(){ try { const x = JSON.parse(localStorage.getItem("ki_state") 
 const SEEN = restore();
 state.bollo.region = state.region;
 
-/* theme: auto (follow the phone), light or dark */
-const THEME_KEY = "ki_theme";
-const themeChoice = () => { try { return localStorage.getItem(THEME_KEY) || "auto"; } catch { return "auto"; } };
-function applyTheme(){
-  const c = themeChoice(), dark = c === "dark" || (c === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-}
-applyTheme();
-matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyTheme);
+/* the design is a night car dashboard, so the app is always dark */
+document.documentElement.dataset.theme = "dark";
 
 /* =========================================================
    2. Small helpers
@@ -41,6 +34,8 @@ const allDeadlines = () => {
 const stClass = (n) => "st-" + status(n);
 const leftTxt = (n) => n < 0 ? tr("گذشته") : n === 0 ? tr("امروز") : FA(n);
 // card colours from the car colour (light cars get a grey card so white text stays readable)
+// glow under a car on the dark floor: dark cars get a light glow, or they would disappear
+function glowColor(hex){ const n = parseInt(hex.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; return l < 0.3 ? "#9A95C0" : hex; }
 function cardColors(hex){
   const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
   if ((0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62) return ["#8E8AA8", "#4B4566"];
@@ -59,12 +54,49 @@ function countUp(el, to, fmt, from = 0, ms = 900){
     if (p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
+/* ---------- dashboard parts ---------- */
+// a gauge (like a speedometer): 240° from -120° to +120°, ticks, numbers, coloured zones and a needle.
+// zones: [[from, to, colour], …] in the gauge's own units. The needle turns to its value when the screen opens.
+const GA = 120, pol = (a, r) => [100 + r * Math.sin((a * Math.PI) / 180), 100 - r * Math.cos((a * Math.PI) / 180)];
+const arcD = (a0, a1, r) => { const [x0, y0] = pol(a0, r), [x1, y1] = pol(a1, r); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+const angOf = (v, max) => -GA + 2 * GA * Math.max(0, Math.min(1, v / max));
+function gauge({ v, max, zones = [], labels = 4, id = "", big = "", unit = "", mini = false }){
+  const ticks = [];
+  for (let i = 0; i <= 24; i++) { const a = -GA + (2 * GA * i) / 24, major = i % (24 / labels) === 0, [x0, y0] = pol(a, 86), [x1, y1] = pol(a, major ? 74 : 80);
+    ticks.push(`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" class="${major ? "tk big" : "tk"}"/>`);
+    if (major && !mini) { const [tx, ty] = pol(a, 62); ticks.push(`<text x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" class="tl">${FA(Math.round((max * i) / 24))}</text>`); } }
+  return `<div class="gauge${mini ? " mini" : ""}" ${id ? `id="${id}"` : ""}><svg viewBox="0 0 200 170" aria-hidden="true">
+    <path d="${arcD(-GA, GA, 92)}" class="track"/>
+    ${zones.map(([a, b, c]) => `<path d="${arcD(angOf(a, max), angOf(b, max), 92)}" stroke="${c}" class="zone"/>`).join("")}
+    ${ticks.join("")}
+    <g class="needle" style="transform:rotate(${-GA}deg)" data-rot="${angOf(v, max)}deg"><path d="M97 100 L100 22 L103 100 Z"/></g>
+    <circle cx="100" cy="100" r="9" class="hub"/></svg>
+    <div class="gv"><b class="num">${big}</b><span>${unit}</span></div></div>`;
+}
+const DAYZ = [[0, 14, "var(--bad)"], [14, 45, "var(--warn)"], [45, 60, "var(--ok)"]];   // days: red, amber, green
+// warning lights (like a car's dashboard): lit red ≤ 14 days, amber ≤ 45 days, off after that
+function lamp(k, n){
+  const st = n == null ? "off" : n <= 14 ? "red" : n <= 45 ? "amber" : "off";
+  return `<div class="lamp ${st} test"><span class="lc">${sx(DL[k][2])}</span><b>${DL[k][0]}</b><small class="num">${n == null ? "—" : leftTxt(n) + (n > 0 ? " " + tr("روز") : "")}</small></div>`;
+}
+// odometer: each digit is a rolling column (0-9); used for the bollo total
+const DIG = () => (I18N.rtl ? "۰۱۲۳۴۵۶۷۸۹" : "0123456789");
+function setOdo(el, str){
+  const D = DIG();
+  el.innerHTML = [...str].map((ch) => D.includes(ch) ? `<span class="dg"><span data-d="${D.indexOf(ch)}">${[...D].map((x) => `<i>${x}</i>`).join("")}</span></span>` : `<span class="sp">${ch}</span>`).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll("[data-d]").forEach((c) => { c.style.transform = `translateY(-${c.dataset.d * 10}%)`; })));
+}
+
 function animateIn(root){
   root.querySelectorAll("[data-to]").forEach((el) => countUp(el, +el.dataset.to, el.dataset.fmt));
   requestAnimationFrame(() => requestAnimationFrame(() => {
     root.querySelectorAll("[data-w]").forEach((el) => { el.style.width = el.dataset.w; });
     root.querySelectorAll("[data-off]").forEach((el) => { el.style.strokeDashoffset = el.dataset.off; });
+    root.querySelectorAll("[data-rot]").forEach((el) => { el.style.transform = `rotate(${el.dataset.rot})`; });
   }));
+  // bulb check: every warning light comes on for a moment, like when you start a car
+  setTimeout(() => root.querySelectorAll(".lamp.test").forEach((l) => l.classList.remove("test")), REDUCED ? 0 : 900);
+  root.querySelectorAll(".odo[data-v]").forEach((el) => setOdo(el, el.dataset.v));
   root.querySelectorAll(".seg").forEach(placeThumb);
 }
 function placeThumb(seg){
@@ -112,18 +144,13 @@ function vHome(){
       <p>${tr("ماشین یا موتورت رو اضافه کن تا بولو، بیمه و رویزیونه رو برات بشمریم.")}</p>
       <button class="btn brand tap" data-add>${tr("+ اضافه کردن ماشین یا موتور")}</button></div>`;
   } else {
-    const n = first.n, C = 2 * Math.PI * 56, pct = cycleLeft(first.k, n);
-    hero = `<div class="hero ${status(n)}">
-      <span class="bub" style="width:160px;height:160px;inset-inline-start:-50px;bottom:-60px"></span>
-      <span class="bub" style="width:90px;height:90px;inset-inline-start:40%;top:-30px;animation-delay:-3s"></span>
-      <div class="big"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="12"/>
-        <circle class="arc" cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - pct)}"/></svg>
-        <div class="n"><b class="num" ${n > 0 ? `data-to="${n}"` : ""}>${leftTxt(n)}</b><span>${n > 0 ? tr("روز مونده") : ""}</span></div></div>
-      <div class="k">${tr("نزدیک‌ترین تاریخ")}</div>
-      <h3>${DL[first.k][0]} ${esc(first.c.name)}</h3>
-      <div class="date">${fmtDate(first.d)}</div>
-      <div class="acts">${n <= SHOW_DONE_DAYS ? `<button class="w tap" data-done="${first.c.id}:${first.k}">${RENEW[first.k][1]}</button>` : ""}
-        <button class="tap ${n <= SHOW_DONE_DAYS ? "" : "w"}" data-car="${first.c.id}">${tr("جزئیات")}</button></div></div>`;
+    const n = first.n, soon = (k) => { const x = list.find((y) => y.k === k); return x ? x.n : null; };
+    hero = `<div class="dash">
+      ${gauge({ v: Math.max(0, n), max: 60, zones: DAYZ, big: leftTxt(n), unit: n > 0 ? tr("روز مونده") : "" })}
+      <div class="dtxt"><div class="k">${tr("نزدیک‌ترین تاریخ")}</div><h3>${DL[first.k][0]} ${esc(first.c.name)}</h3><div class="date">${fmtDate(first.d)}</div></div>
+      <div class="acts">${n <= SHOW_DONE_DAYS ? `<button class="btn brand tap" data-done="${first.c.id}:${first.k}">${RENEW[first.k][1]}</button>` : ""}
+        <button class="btn soft tap" data-car="${first.c.id}">${tr("جزئیات")}</button></div>
+      <div class="lamps">${["insurance", "bollo", "revisione"].map((k) => lamp(k, soon(k))).join("")}</div></div>`;
   }
   const next = list.slice(1, 7);
   const timeline = next.length ? `<div class="h2"><h2>${tr("بعدی‌ها")}</h2><button data-tab="garage">${tr("گاراژ")}</button></div>
@@ -154,7 +181,7 @@ function vCard(v, i){
   const [c1, c2] = cardColors(v.color || "#1F2937");
   const nx = Object.entries(v.dl).filter(([, d]) => d).sort((a, b) => a[1] - b[1])[0];
   const pill = nx ? `<span class="pill">${DL[nx[0]][0]}: ${daysTxt(daysLeft(nx[1]))}</span>` : `<span class="pill">${tr("هنوز تاریخی ثبت نشده.")}</span>`;
-  return `<button class="vcard tap" style="--c1:${c1};--c2:${c2};--i:${i};z-index:${i + 1}" data-car="${v.id}">
+  return `<button class="vcard tap" style="--c1:${glowColor(v.color || "#1F2937")};--c2:${c2};--i:${i};z-index:${i + 1}" data-car="${v.id}">
     <span class="gl"></span>
     <h3>${esc(v.name)}</h3>
     <div class="sub">${[v.year ? FA(v.year) : "", `${FA(v.kw)} ${tr("کیلووات")}`, tr("یورو {n}", { n: FA(v.euro) })].filter(Boolean).join(" · ")}</div>
@@ -173,15 +200,14 @@ function vCar(id){
   if (!v) return vGarage();
   const [c1, c2] = cardColors(v.color || "#1F2937");
   const rows = Object.entries(v.dl).filter(([, d]) => d).sort((a, b) => a[1] - b[1]).map(([k, d], i) => {
-    const n = daysLeft(d), s = status(n), col = `var(--${s})`;
-    return `${i ? '<div class="dlsep"></div>' : ""}<div class="row"><span class="ic" style="background:${DL[k][1]}">${sx(DL[k][2])}</span>
-      <div class="tx"><b>${DL[k][0]}</b><span>${fmtDate(d)}</span></div>
-      <div class="left ${stClass(n)}"><b class="num" ${n > 0 ? `data-to="${n}"` : ""}>${leftTxt(n)}</b><span>${n > 0 ? tr("روز مونده") : ""}</span></div></div>
-      <div class="prog"><i style="background:${col}" data-w="${Math.round(cycleLeft(k, n) * 100)}%"></i></div>
-      ${n <= SHOW_DONE_DAYS ? `<button class="done tap" data-done="${v.id}:${k}">${sx(I.check)}${RENEW[k][1]}</button>` : ""}`;
+    const n = daysLeft(d);
+    return `<div class="card dg1" style="--i:${i}"><span class="ic sm" style="background:${DL[k][1]}">${sx(DL[k][2])}</span><b class="nm">${DL[k][0]}</b>
+      ${gauge({ v: Math.max(0, n), max: 60, zones: DAYZ, big: leftTxt(n), unit: n > 0 ? tr("روز") : "", mini: true })}
+      <small>${fmtDate(d)}</small>
+      ${n <= SHOW_DONE_DAYS ? `<button class="done tap" data-done="${v.id}:${k}">${sx(I.check)}${RENEW[k][1]}</button>` : ""}</div>`;
   }).join("");
   const b = calcBollo(v.kind, v.kw, v.euro, state.region);
-  return `<div class="dhero" style="--c1:${c1};--c2:${c2}">
+  return `<div class="dhero" style="--c1:${glowColor(v.color || "#1F2937")};--c2:${c2}">
       <div class="bar"><button class="round back tap" data-back aria-label="${tr("گاراژ")}">${sx(I.back)}</button>
         <button class="round tap" data-edit="${v.id}" aria-label="${tr("ویرایش وسیله")}">${sx(I.wrench)}</button></div>
       <div class="art">${ART(v)}</div>
@@ -191,7 +217,7 @@ function vCar(id){
       <div class="card spec" style="--i:1"><b>${tr("یورو {n}", { n: FA(v.euro) })}</b><span>${tr("آلایندگی")}</span></div>
       <div class="card spec" style="--i:2"><b>${v.year ? FA(v.year) : "—"}</b><span>${tr("سال ساخت")}</span></div></div>
     <div class="h2"><h2>${tr("موعدها")}</h2></div>
-    <div class="card dl">${rows || `<span class="muted">${tr("هنوز تاریخی ثبت نشده.")}</span>`}</div>
+    ${rows ? `<div class="gauges stagger">${rows}</div>` : `<div class="card pad muted">${tr("هنوز تاریخی ثبت نشده.")}</div>`}
     <div class="card links" style="margin-top:14px">
       <button class="tap" data-bollo="${v.id}"><span class="ic" style="background:#FF3B5C">${sx(I.euro)}</span>${tr("بولوی این وسیله")}<span class="v num">${EUR(b.total)} €</span>${I.chev}</button>
       <button class="tap" data-edit="${v.id}"><span class="ic" style="background:#7C3AED">${sx(I.wrench)}</span>${tr("ویرایش وسیله")}${I.chev}</button></div>`;
@@ -216,6 +242,7 @@ function vBollo(){
   return `<div class="top"><button class="round back tap" data-back aria-label="${tr("ابزارها")}">${sx(I.back)}</button><h1 style="font-size:26px">${tr("حساب بولو")}</h1><span style="width:44px"></span></div>
     <div class="seg" role="group"><i></i><button class="${b.kind === "car" ? "on" : ""}" data-bkind="car">${tr("ماشین")}</button><button class="${b.kind === "moto" ? "on" : ""}" data-bkind="moto">${tr("موتور")}</button></div>
     <div class="card kw"><div class="lab">${tr("ماشینت چند کیلوواته؟")}<small>${tr("تو لیبرتو، خونه‌ی P.2")}</small></div>
+      ${gauge({ v: b.kw, max, zones: [[max * 0.75, max, "var(--bad)"]], id: "tach", labels: 4 })}
       <div class="kwv"><button class="step tap" data-kw="-1" aria-label="−1">−</button>
         <div class="n"><b class="num" id="kwv">${FA(b.kw)}</b><span>${tr("کیلووات")} · ≈ <span id="cvv">${FA(Math.round(b.kw / 0.736))}</span> ${tr("اسب")}</span></div>
         <button class="step tap" data-kw="1" aria-label="+1">+</button></div>
@@ -226,7 +253,7 @@ function vBollo(){
     <div class="card" style="margin-top:12px"><div class="field"><label for="breg">${tr("منطقه")}</label>
       <select id="breg">${REGIONS.map((r) => `<option value="${r}" ${r === b.region ? "selected" : ""}>${tr(r)}</option>`).join("")}</select></div></div>
     <div class="result"><span class="ring"></span><div class="k">${tr("بولوی سالانه‌ات")}</div>
-      <div class="v"><b class="num" id="btot" data-to="${res.total}" data-fmt="eur">${EUR(res.total)}</b><span>${tr("یورو در سال")}</span></div>
+      <div class="v"><span class="odo" id="odo" data-v="${EUR(res.total)}" aria-hidden="true"></span><span>${tr("یورو در سال")}</span><b class="sr" id="btot" aria-live="polite">${EUR(res.total)}</b></div>
       <div id="bres">${res.html}</div></div>
     <div class="card tip">${sx(I.bulb).replace("<svg", '<svg width="22" height="22" style="flex:none;color:var(--orange)"')}<span>${tr("عدد دقیق رو با پلاکت تو سایت ACI چک کن. تخفیف‌ها (برقی، گازی، هیبریدی، ماشین‌های قدیمی) اینجا حساب نشده.")}</span></div>`;
 }
@@ -237,30 +264,29 @@ function updBollo(){
   const r = $("#kwr"); r.max = max; r.value = b.kw; r.style.setProperty("--p", `${(b.kw / max) * 100}%`);
   document.querySelectorAll("[data-kwset]").forEach((x) => x.classList.toggle("on", +x.dataset.kwset === b.kw));
   $("#bres").innerHTML = res.html;
-  countUp($("#btot"), res.total, "eur", lastTotal, 420); lastTotal = res.total;
+  const nd = $("#tach .needle"); nd.classList.add("live"); nd.style.transform = `rotate(${angOf(b.kw, max)}deg)`;
+  if (res.total !== lastTotal) { setOdo($("#odo"), EUR(res.total)); $("#btot").textContent = EUR(res.total); }
+  lastTotal = res.total;
 }
 
 const TOOLS = [
-  ["bollo", tr("حساب بولو"), tr("ببین امسال چقدر بولو باید بدی."), "linear-gradient(135deg,#FF3B5C,#FF7A1A)", "euro"],
-  ["insurance", tr("بیمه"), tr("بیمه رو بفهم"), "linear-gradient(135deg,#4C6EF5,#3BC9DB)", "shield"],
-  ["carta", tr("کارت ماشین"), tr("هر کد کارت ماشین، به زبون ساده"), "linear-gradient(135deg,#2B1B6B,#7C3AED)", "list"],
-  ["check", tr("خرید دست‌دوم"), tr("چک‌لیست قبل از خرید"), "linear-gradient(135deg,#0CA678,#4DD4A8)", "ok"],
-  ["sos", tr("شماره‌های ضروری"), tr("پلیس، امداد جاده، آمبولانس"), "linear-gradient(135deg,#D6336C,#F06595)", "phone"],
+  ["bollo", tr("حساب بولو"), tr("ببین امسال چقدر بولو باید بدی."), "#FF7A1A", "euro"],
+  ["insurance", tr("بیمه"), tr("بیمه رو بفهم"), "#4C9BFF", "shield"],
+  ["carta", tr("کارت ماشین"), tr("هر کد کارت ماشین، به زبون ساده"), "#A78BFA", "list"],
+  ["check", tr("خرید دست‌دوم"), tr("چک‌لیست قبل از خرید"), "#3DDC97", "ok"],
+  ["sos", tr("شماره‌های ضروری"), tr("پلیس، امداد جاده، آمبولانس"), "#FF4D6A", "phone"],
 ];
 function vTools(){
   return `<div class="top"><div><h1>${tr("ابزارها")}</h1></div></div>
-    <div class="tools stagger">${TOOLS.map(([id, t, d, g, ic], i) => `<button class="tool tap ${i === 0 ? "wide" : ""}" style="--i:${i};background:${g}" data-tool="${id}">
+    <div class="tools stagger">${TOOLS.map(([id, t, d, g, ic], i) => `<button class="tool tap ${i === 0 ? "wide" : ""}" style="--i:${i};--c:${g}" data-tool="${id}">
       <span class="deco"></span><span class="ti">${sx(I[ic])}</span><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;
 }
 
 function vMe(){
-  const th = themeChoice();
   return `<div class="top"><div><h1>${tr("تنظیمات")}</h1></div></div>
     <div class="stack stagger">
       <div class="card box" style="--i:0"><div class="t">${tr("زبان")}</div>
         <div class="seg"><i></i>${I18N.LANGS.map((l) => `<button lang="${l}" class="${I18N.lang === l ? "on" : ""}" data-lang="${l}">${I18N.NAMES[l]}</button>`).join("")}</div></div>
-      <div class="card box" style="--i:1"><div class="t">${tr("ظاهر")}</div>
-        <div class="seg"><i></i>${[["auto", tr("خودکار")], ["light", tr("روشن")], ["dark", tr("تیره")]].map(([k, t]) => `<button class="${th === k ? "on" : ""}" data-theme="${k}">${t}</button>`).join("")}</div></div>
       <div class="card group" style="--i:2">
         <label class="srow"><span class="ic" style="background:#12B886">${sx(I.pin)}</span><span class="grow">${tr("منطقه")}</span>
           <select id="mreg">${REGIONS.map((r) => `<option value="${r}" ${r === state.region ? "selected" : ""}>${tr(r)}</option>`).join("")}</select></label>
@@ -395,10 +421,7 @@ document.addEventListener("click", (e) => {
   }
   if (d.tool) { closeSheet(); if (d.tool === "bollo") state.bollo.region = state.region; return go(d.tool); }
   if (d.bollo) { const v = state.cars.find((c) => c.id === +d.bollo); Object.assign(state.bollo, { kind: v.kind, kw: Math.floor(v.kw), euro: v.euro, region: state.region }); return go("bollo"); }
-  if (d.bkind) { state.bollo.kind = d.bkind; state.bollo.kw = d.bkind === "moto" ? Math.min(state.bollo.kw, 35) : Math.max(state.bollo.kw, 51);
-    t.parentNode.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === t)); placeThumb(t.parentNode);
-    t.closest(".page").querySelector(".chips").innerHTML = (d.bkind === "moto" ? [9, 11, 15, 35, 70] : [51, 70, 85, 110, 190]).map((k) => `<button class="tap" data-kwset="${k}">${FA(k)}</button>`).join("");
-    return updBollo(); }
+  if (d.bkind) { state.bollo.kind = d.bkind; state.bollo.kw = d.bkind === "moto" ? Math.min(state.bollo.kw, 35) : Math.max(state.bollo.kw, 51); return render("none"); }   // the rev counter's scale changes
   if (d.kw) { state.bollo.kw = Math.max(1, Math.min(+$("#kwr").max, state.bollo.kw + +d.kw)); return updBollo(); }
   if (d.kwset) { state.bollo.kw = +d.kwset; return updBollo(); }
   if (d.beuro) { state.bollo.euro = +d.beuro; t.parentNode.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === t)); return updBollo(); }
@@ -406,7 +429,6 @@ document.addEventListener("click", (e) => {
   if (d.neuro) { state.newCar.euro = +d.neuro; t.parentNode.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === t)); return; }
   if (d.color) { state.newCar.color = d.color; t.parentNode.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === t)); return redrawPreview(); }
   if (d.lang) return I18N.setLang(d.lang);
-  if (d.theme) { try { localStorage.setItem(THEME_KEY, d.theme); } catch {} applyTheme(); t.parentNode.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === t)); return placeThumb(t.parentNode); }
   if (d.notify !== undefined) { state.notify = !state.notify; t.querySelector(".switch").classList.toggle("on", state.notify); persist(); return; }
 });
 document.addEventListener("input", (e) => {
