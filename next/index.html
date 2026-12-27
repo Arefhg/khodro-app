@@ -14,10 +14,11 @@
 <title>خودرو ایتالیا</title>
 <link rel="preload" href="../fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="parts.css">
 </head>
 <body>
 <!-- New app (preview). It reuses the tested engine from the main app: languages, bollo rates and math, dates, reminders.
-     Only the design and the screens are new: next/app.css and next/app.js. See docs/CODE_MAP.md. -->
+     Only the design and the screens are new: next/app.css, parts.css, app.js, more.js, start.js. See docs/CODE_MAP.md. -->
 <div id="app">
   <main id="view" aria-live="polite"></main>
   <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
@@ -31,12 +32,20 @@
 <script src="../i18n/it.js"></script>
 <script src="../i18n/en.js"></script>
 <script src="../data/bollo-2026.js"></script>
+<script src="../data/check-photos.js"></script>
 <!-- engine from the main app (no screens): same files, same order rules -->
 <script src="../js/core.js"></script>
+<script src="../js/insurance.js"></script>
 <script src="../js/bollo.js"></script>
 <script src="../js/state.js"></script>
 <script src="../js/reminders.js"></script>
-<!-- the new app -->
+<!-- content shared with the current app -->
+<script src="../js/sos-data.js"></script>
+<script src="../js/carta-data.js"></script>
+<script src="../js/check-data.js"></script>
+<!-- the new app: core + first screens, the other screens, then start -->
 <script src="app.js"></script>
+<script src="more.js"></script>
+<script src="start.js"></script>
 </body>
 </html>

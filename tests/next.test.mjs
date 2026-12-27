@@ -37,7 +37,19 @@ for (const lang of ["fa", "it", "en"]) {
     await page.click("[data-car]");                       // car page from the timeline
     await page.click("[data-bollo]");                     // its bollo
     await page.click("[data-add] >> nth=0").catch(() => {});
-    await page.evaluate(() => { tab("home"); openSheet(); });
+    await page.evaluate(() => { tab("home"); openSheet(); closeSheet(); });
+    // every tool, and the parts of each tool that draw something new
+    for (const t of ["insurance", "quote", "sos", "carta", "check", "bollo"]) await page.evaluate((x) => { tab("tools"); go(x); }, t);
+    await page.evaluate(() => { tab("tools"); go("insurance"); });
+    await page.click('[data-qkind="car"]'); await page.click('[data-qpay="1"]'); await page.click('[data-yr="1"][data-acc="1"]');
+    await page.click('[data-cov="kaskoFull"]'); await page.click("[data-radd]");
+    await page.evaluate(() => { tab("tools"); state.quote.age = 30; go("quote"); });
+    for (let i = 0; i < 5; i++) await page.click('[data-qnav="1"]');
+    assert.equal(await page.locator(".pg-quote .result").count(), 1, "quote reaches the price step");
+    await page.evaluate(() => { tab("tools"); go("carta"); });
+    await page.click('[data-ctour="start"]'); await page.click('[data-ctour="next"]'); await page.click('[data-cside="b"]');
+    await page.evaluate(() => { tab("tools"); go("check"); });
+    await page.click('[data-cktype="M"]'); await page.click("[data-ckitem] >> nth=0");
     assert.deepEqual(errors, []);
     assert.deepEqual(await page.evaluate(() => I18N.missing()), []);
     if (lang !== "fa") {
@@ -47,6 +59,30 @@ for (const lang of ["fa", "it", "en"]) {
     await page.close();
   });
 }
+
+test("new app: first start shows the welcome screens, then Home", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
+  await page.addInitScript(() => { if (!sessionStorage.t) { sessionStorage.t = 1; localStorage.setItem("ki_lang", "fa"); } });
+  await page.goto(server.url + "next/");
+  await page.click('[data-ob="features"]'); await page.click('[data-ob="setup"]');
+  await page.click('[data-veh="moto"]'); await page.click('[data-oreg="لاتزیو"]');
+  await page.click('[data-ob="notify"]'); await page.click('[data-notify-ok="0"]');
+  assert.equal(await page.locator(".pg-home").count(), 1);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("ki_state")));
+  assert.equal(saved.seen, true); assert.equal(saved.region, "لاتزیو"); assert.equal(saved.vehicle, "moto"); assert.equal(saved.notify, false);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("new app: a tick in the checklist is saved", async () => {
+  const { page } = await openNext("fa");
+  await page.evaluate(() => { tab("tools"); go("check"); });
+  await page.click('[data-ckdone] >> nth=0');
+  const done = await page.evaluate(() => JSON.parse(localStorage.getItem("ki_check")).done);
+  assert.equal(Object.values(done).flat().length, 1);
+  await page.close();
+});
 
 test("new app: empty garage shows the add button", async () => {
   const { page, errors } = await openNext("fa", []);

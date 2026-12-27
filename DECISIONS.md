@@ -83,3 +83,11 @@ Each decision: the date, what we chose, and why.
 - Tools not redone yet open the current app with a link (`../?open=carta`); the old app got 3 lines for that.
 - Not chosen: a separate branch (GitHub Pages only shows main, so Aref couldn't try it on his phone).
 - Animations stop when the phone's "reduce motion" is on.
+
+## 27 Dec 2026 – Shared content files for both apps
+- carta.js and the SOS list mixed content with screen code. Content moved to js/carta-data.js and js/sos-data.js,
+  so the current app and the new app use the same checked text. The current app only loads two more files.
+- The drawn car card keeps its old CSS (copied into next/parts.css); its colour names are mapped to the new ones.
+- Page style names have a prefix (pg-tools, pg-sos…), because plain names clashed with existing styles.
+- When the new app replaces the old one: remove index.html's demo frame, css/app.css, js/screens.js, js/app.js,
+  js/carta.js, js/check.js, and move next/ to the main address.

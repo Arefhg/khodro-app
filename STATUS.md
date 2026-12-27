@@ -8,7 +8,14 @@ Last update: 27 Dec 2026
 - Phase 1 (redesign) has started. Three design directions are in `design/directions.html`.
   Waiting for Aref to choose one.
 
-## New app (27 Dec 2026) – preview, step 1 of 3
+## New app (27 Dec 2026) – preview, all screens done
+- Steps 2 and 3 done the same day: Insurance (estimate, real prices, class simulator, coverages), Insurance quote
+  (5 steps), Emergency numbers, Car card (drawn card, zoom, flip, tour), Used-car checklist, Welcome screens
+  (first start), desktop view (phone frame on a colourful background). Nothing opens the old app any more.
+- Content shared by both apps now lives in its own files: js/carta-data.js, js/sos-data.js (and js/check-data.js).
+- 41 tests. Waiting for Aref to try it on his phone; then the new app replaces the old one.
+
+### Step 1 notes
 - Backup of the old app: branch `backup/app-v0.4` on GitHub (the tag could not be pushed).
 - New design and screens in `next/` → https://arefhg.github.io/khodro-app/next/ . The old app is unchanged and still the main app.
 - Step 1 done: tab bar, page animations, Home (countdown + timeline + emergency numbers + news), Garage (wallet cards),

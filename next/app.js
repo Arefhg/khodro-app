@@ -13,7 +13,7 @@ function restore(){ try { const x = JSON.parse(localStorage.getItem("ki_state") 
   Object.assign(state, { region:x.region || state.region, vehicle:x.vehicle || state.vehicle, notify:x.notify ?? state.notify });
   if (Array.isArray(x.cars)) state.cars = x.cars.filter(c => c.id > 1000).map(c => ({ ...c, dl:Object.fromEntries(Object.entries(c.dl).map(([k,d]) => [k, new Date(d)])) }));
   return !!x.seen; } catch { return false; } }
-restore();
+const SEEN = restore();
 state.bollo.region = state.region;
 
 /* theme: auto (follow the phone), light or dark */
@@ -98,7 +98,7 @@ function confetti(){
 /* =========================================================
    3. Screens (each returns HTML)
    ========================================================= */
-const SOS = [["112", tr("اورژانس، با مترجم"), "#E0243F"], ["113", tr("پلیس"), "#4C6EF5"], ["118", tr("آمبولانس"), "#12B886"], ["803.116", tr("امداد خودرو ACI"), "#FF9F1C"]];
+const SOS_HOME = [["112", tr("اورژانس، با مترجم"), "#E0243F"], ["113", tr("پلیس"), "#4C6EF5"], ["118", tr("آمبولانس"), "#12B886"], ["803.116", tr("امداد خودرو ACI"), "#FF9F1C"]];
 const NEWS_COL = { news: "linear-gradient(135deg,#FF9F1C,#FF3B5C)", pdf: "linear-gradient(135deg,#7C3AED,#C084FC)", guide: "linear-gradient(135deg,#4C6EF5,#3BC9DB)" };
 let NEWS = null;
 
@@ -135,7 +135,7 @@ function vHome(){
       <button class="round brand tap" data-add aria-label="${tr("ماشین جدید")}">${sx(I.plus)}</button></div>
     ${hero}${timeline}
     <div class="h2"><h2>${tr("شماره‌های ضروری")}</h2></div>
-    <div class="quick stagger">${SOS.map(([n, t, c], i) => `<a class="tap" style="--i:${i}" href="tel:${n.replace(/[^+\d]/g, "")}"><span class="ic" style="background:${c}">${sx(I.phone)}</span><b class="num">${FA(n)}</b><span>${t}</span></a>`).join("")}</div>
+    <div class="quick stagger">${SOS_HOME.map(([n, t, c], i) => `<a class="tap" style="--i:${i}" href="tel:${n.replace(/[^+\d]/g, "")}"><span class="ic" style="background:${c}">${sx(I.phone)}</span><b class="num">${FA(n)}</b><span>${t}</span></a>`).join("")}</div>
     <div class="h2"><h2>${tr("آخرین خبرها")}</h2><a href="https://t.me/khodro_italy" target="_blank" rel="noopener">${tr("کانال تلگرام")}</a></div>
     <div class="news" id="news">${newsHTML()}</div>`;
 }
@@ -241,7 +241,7 @@ function updBollo(){
 }
 
 const TOOLS = [
-  ["bollo", tr("حساب بولو"), tr("ببین امسال چقدر بولو باید بدی."), "linear-gradient(135deg,#FF3B5C,#FF7A1A)", "euro", true],
+  ["bollo", tr("حساب بولو"), tr("ببین امسال چقدر بولو باید بدی."), "linear-gradient(135deg,#FF3B5C,#FF7A1A)", "euro"],
   ["insurance", tr("بیمه"), tr("بیمه رو بفهم"), "linear-gradient(135deg,#4C6EF5,#3BC9DB)", "shield"],
   ["carta", tr("کارت ماشین"), tr("هر کد کارت ماشین، به زبون ساده"), "linear-gradient(135deg,#2B1B6B,#7C3AED)", "list"],
   ["check", tr("خرید دست‌دوم"), tr("چک‌لیست قبل از خرید"), "linear-gradient(135deg,#0CA678,#4DD4A8)", "ok"],
@@ -249,12 +249,8 @@ const TOOLS = [
 ];
 function vTools(){
   return `<div class="top"><div><h1>${tr("ابزارها")}</h1></div></div>
-    <div class="tools stagger">${TOOLS.map(([id, t, d, g, ic, isNew], i) => {
-      const inner = `<span class="deco"></span><span class="ti">${sx(I[ic])}</span><b>${t}</b><span>${d}</span>${isNew ? "" : `<span class="old">${tr("نسخه‌ی فعلی")}</span>`}`;
-      return isNew ? `<button class="tool tap ${i === 0 ? "wide" : ""}" style="--i:${i};background:${g}" data-tool="${id}">${inner}</button>`
-        : `<a class="tool tap" style="--i:${i};background:${g}" href="../?open=${id}">${inner}</a>`;
-    }).join("")}</div>
-    <p class="note">${tr("ابزارهایی که «نسخه‌ی فعلی» دارن، فعلاً تو اپ فعلی باز می‌شن؛ مرحله‌ی بعد اونا هم طراحی جدید می‌گیرن.")}</p>`;
+    <div class="tools stagger">${TOOLS.map(([id, t, d, g, ic], i) => `<button class="tool tap ${i === 0 ? "wide" : ""}" style="--i:${i};background:${g}" data-tool="${id}">
+      <span class="deco"></span><span class="ti">${sx(I[ic])}</span><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;
 }
 
 function vMe(){
@@ -305,10 +301,14 @@ function openSheet(editId){
   state.newCar = v ? { kind: v.kind, name: v.name, year: v.year || "", plate: v.plate || "", kw: v.kw, euro: v.euro, color: v.color,
       bollo: isoDay(v.dl.bollo), insurance: isoDay(v.dl.insurance), revisione: isoDay(v.dl.revisione) }
     : { kind: "car", name: "", year: "", plate: "", kw: "", euro: 6, color: "#E5383B", bollo: "", insurance: "", revisione: "" };
-  sheetEl.innerHTML = sheetHTML(); animateIn(sheetEl); sheetEl.scrollTop = 0;
+  showSheet(sheetHTML());
+}
+// any screen can open the bottom sheet with its own HTML
+function showSheet(html){
+  sheetEl.innerHTML = html; animateIn(sheetEl); sheetEl.scrollTop = 0;
   sheetEl.classList.add("on"); scrim.classList.add("on"); tabbarEl.classList.add("hide");
 }
-function closeSheet(){ sheetEl.classList.remove("on"); scrim.classList.remove("on"); tabbarEl.classList.remove("hide"); }
+function closeSheet(){ sheetEl.classList.remove("on"); scrim.classList.remove("on"); if (!document.body.classList.contains("ob")) tabbarEl.classList.remove("hide"); }
 function redrawPreview(){ const p = $("#prev"); p.innerHTML = (state.newCar.kind === "moto" ? MOTO : CAR)(state.newCar.color); p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); }
 function saveCar(){
   const n = state.newCar, kw = parseFloat(String(n.kw).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
@@ -329,7 +329,8 @@ function saveCar(){
    4. Navigation: tabs, pages that slide in, back button
    ========================================================= */
 const TABS = [["home", tr("خانه"), "home"], ["garage", tr("گاراژ"), "garage"], ["tools", tr("ابزارها"), "tools"], ["me", tr("تنظیمات"), "me"]];
-const VIEWS = { home: vHome, garage: vGarage, tools: vTools, me: vMe, car: vCar, bollo: vBollo };
+const VIEWS = { home: vHome, garage: vGarage, tools: vTools, me: vMe, car: vCar, bollo: vBollo };   // more screens: next/more.js
+const AFTER = {};   // AFTER[screen](page) runs after a screen is drawn
 let cur = { id: "home", arg: null, tab: "home" };
 const stack = [];
 
@@ -342,9 +343,10 @@ function markTab(){
   $(".hl", tabbarEl).style.transform = `translateX(${(I18N.rtl ? -100 : 100) * i}%)`;
 }
 function render(mode){
+  if (!document.body.classList.contains("ob") && !sheetEl.classList.contains("on")) tabbarEl.classList.remove("hide");
   const old = view.querySelector(".page:last-child");
   const pg = document.createElement("div");
-  pg.className = "page" + (cur.id in { car: 1, bollo: 1 } ? " sub" : "");
+  pg.className = "page pg-" + cur.id + (TABS.some((t) => t[0] === cur.id) ? "" : " sub");
   pg.innerHTML = VIEWS[cur.id](cur.arg);
   if (mode === "none" && old) pg.scrollTop = 0;
   view.appendChild(pg);
@@ -355,7 +357,7 @@ function render(mode){
     if (outC && !REDUCED) { old.classList.add(outC); if (mode === "pop") view.appendChild(old); setTimeout(() => old.remove(), 430); }
     else old.remove();
   } else pg.classList.add("in-tab");
-  markTab(); animateIn(pg);
+  markTab(); animateIn(pg); AFTER[cur.id]?.(pg);
   if (cur.id === "bollo") lastTotal = calcBollo(state.bollo.kind, state.bollo.kw, state.bollo.euro, state.bollo.region).total;
 }
 function go(id, arg = null, mode = "push"){
@@ -391,7 +393,7 @@ document.addEventListener("click", (e) => {
     v.dl[k] = addMonths(v.dl[k], RENEW[k][0]); persist(); confetti();
     toast(tr("ثبت شد! تاریخ بعدی: {d}", { d: fmtDate(v.dl[k]) })); render("none"); return;
   }
-  if (d.tool) { if (d.tool === "bollo") state.bollo.region = state.region; return go(d.tool); }
+  if (d.tool) { closeSheet(); if (d.tool === "bollo") state.bollo.region = state.region; return go(d.tool); }
   if (d.bollo) { const v = state.cars.find((c) => c.id === +d.bollo); Object.assign(state.bollo, { kind: v.kind, kw: Math.floor(v.kw), euro: v.euro, region: state.region }); return go("bollo"); }
   if (d.bkind) { state.bollo.kind = d.bkind; state.bollo.kw = d.bkind === "moto" ? Math.min(state.bollo.kw, 35) : Math.max(state.bollo.kw, 51);
     t.parentNode.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === t)); placeThumb(t.parentNode);
@@ -419,12 +421,3 @@ document.addEventListener("change", (e) => {
   if (t.dataset.f) state.newCar[t.dataset.f] = t.value;
 });
 addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
-
-/* =========================================================
-   6. Start
-   ========================================================= */
-document.title = tr("خودرو ایتالیا");
-drawTabbar();
-render("tab");
-loadNews();
-syncReminders();

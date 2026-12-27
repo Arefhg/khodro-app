@@ -27,8 +27,8 @@
 ## New app (started 27 Dec 2026)
 1. Backup of the old app. ✅ (`backup/app-v0.4`)
 2. Step 1 in `next/`: design, navigation, Home, Garage, car page, add car, Bollo, Tools, Settings. ✅
-3. Step 2: insurance + quote, emergency list, welcome/onboarding screens in the new design.
-4. Step 3: car card and used-car checklist in the new design; desktop view.
+3. Step 2: insurance + quote, emergency list, welcome/onboarding screens in the new design. ✅
+4. Step 3: car card and used-car checklist in the new design; desktop view. ✅
 5. Aref tests on his phone → the new app replaces the old one at the main address (and in the store apps).
 
 ## Website

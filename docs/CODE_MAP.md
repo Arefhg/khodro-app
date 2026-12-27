@@ -2,9 +2,12 @@
 
 ```
 next/                 the NEW app (preview at /khodro-app/next/): new design, same engine
-  index.html          loads ../i18n, ../data, ../js/core.js, bollo.js, state.js, reminders.js, then app.js
-  app.css             the whole new design (colours at the top, light + dark)
-  app.js              screens (vHome, vGarage, vCar, vBollo, vTools, vMe), navigation, animations, add-car sheet
+  index.html          loads ../i18n, ../data, the engine in ../js (core, insurance, bollo, state, reminders, *-data), then app.js, more.js, start.js
+  app.css             the new design (colours at the top, light + dark)
+  parts.css           insurance, quote, emergency, car card, checklist, welcome, desktop frame
+  app.js              core: saving, helpers, animations, navigation; screens vHome, vGarage, vCar, vBollo, vTools, vMe
+  more.js             screens vInsurance, vQuote, vSos, vCarta, vCheck, welcome screens (+ their taps)
+  start.js            starts the app (welcome screens on the first start)
 site/index.html       the website (one file, fa/it/en) → /khodro-app/site/
 index.html            the app page: meta tags, the phone frame, and the list of scripts (≈60 lines)
 css/app.css           every style. Colors and sizes are variables at the top (--tint, --label…)
@@ -26,6 +29,8 @@ js/                   the app, loaded in this order ↓
   screens.js          one function per screen: vHome(), vGarage(), vBollo()…
   check-data.js       content of the used-vehicle checklist (generated from the Khodro Board research files)
   check.js            the "خرید دست‌دوم" screen: type picker, sections, ticks, detail sheet (photos: data/check-photos.js)
+  sos-data.js         emergency numbers (both apps)
+  carta-data.js       car card content: codes and explanations (both apps)
   carta.js            the "کارت ماشین" screen: drawn card, zoom, flip, guided tour (sources: docs/CARTA_SOURCES.md)
   app.js              navigation + back button, taps/typing, saving, start   ← always last
 

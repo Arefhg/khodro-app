@@ -2,6 +2,16 @@
 
 Newest first. What we did, and what we learned.
 
+## 27 Dec 2026 – the new app, steps 2 and 3
+- Moved every remaining screen into the new design: Insurance, the 5-step quote, Emergency numbers, Car card,
+  Used-car checklist, and new animated Welcome screens (language, features, car or motorbike + region, reminders).
+- Animations: sections that open smoothly, ticks that pop, confetti when a whole checklist section is done,
+  a ringing bell, a pulsing 112, a sliding quote progress bar, range bars that grow.
+- Bugs found by looking at screenshots: the welcome screen's style name was also put on the page body, so the
+  whole app had zero width; page names like "tools" and "sos" clashed with other styles (now pg-tools…);
+  the percent sign was Persian in Italian/English.
+- 41 tests, with the welcome flow and checklist ticks.
+
 ## 27 Dec 2026 – the new app, step 1
 - Backup first: branch `backup/app-v0.4` (the tag push was cut off twice by the network; the branch is enough).
 - Built the new app in `next/`: floating glass tab bar with a sliding highlight, pages that slide in and out,
