@@ -2,6 +2,16 @@
 
 Newest first. What we did, and what we learned.
 
+## 27 Dec 2026 – the new app, step 1
+- Backup first: branch `backup/app-v0.4` (the tag push was cut off twice by the network; the branch is enough).
+- Built the new app in `next/`: floating glass tab bar with a sliding highlight, pages that slide in and out,
+  Home with a big countdown ring and a timeline of every coming date, Garage as wallet cards (tap the top strip
+  of a card), car page where the car drives in and "I paid it" fires confetti, add-car sheet with a live
+  preview of the car colour, Bollo with a rolling euro number, Tools, Settings (language, light/dark, region).
+- Learned: a <button> centres its content vertically, so the names on stacked wallet cards were hidden;
+  making the card a flex column fixed it. And the back arrow must point right in Persian, left in Italian/English.
+- 19 new texts translated; scripts/i18n-keys.mjs now also reads next/. 7 new tests.
+
 ## 18 Dec 2026 – the website
 - Looked at 3 templates (A clean, B Italian bold, C dark) and 10 car-part ideas (speedometer, headlights,
   wheel, garage, plate, gear shift, road signs, engine blueprint, warning lights, motorway sign).

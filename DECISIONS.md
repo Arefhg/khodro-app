@@ -73,3 +73,13 @@ Each decision: the date, what we chose, and why.
 - Uses `../fonts/Vazirmatn-Variable.woff2`: no Google Fonts, so no outside requests (privacy).
 - Not chosen: a separate repo (cleaner address, but more to set up). An own domain can point here later.
 - Footer shows "© 2026 Khodro Italy" only (Aref's choice). copy-web.mjs does not copy site/ into the store apps.
+
+## 27 Dec 2026 – New app: new screens, same engine, built next to the old app
+- What changes: the design, the screens, navigation and animations (`next/app.css`, `next/app.js`).
+- What stays: the tested parts – bollo rates and math, insurance data, dates, translations, reminders, saved data
+  (`ki_state`). `next/index.html` loads them from `../js` and `../data`. Writing those again would risk new bugs
+  in numbers people pay with.
+- Built in `next/` (a preview address) so the app on Aref's iPhone keeps working until the new one is finished.
+- Tools not redone yet open the current app with a link (`../?open=carta`); the old app got 3 lines for that.
+- Not chosen: a separate branch (GitHub Pages only shows main, so Aref couldn't try it on his phone).
+- Animations stop when the phone's "reduce motion" is on.

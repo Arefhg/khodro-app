@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="خودرو ایتالیا">
+<meta name="theme-color" content="#F6F4FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0C1F" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<title>خودرو ایتالیا</title>
+<link rel="preload" href="../fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- New app (preview). It reuses the tested engine from the main app: languages, bollo rates and math, dates, reminders.
+     Only the design and the screens are new: next/app.css and next/app.js. See docs/CODE_MAP.md. -->
+<div id="app">
+  <main id="view" aria-live="polite"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
+  <div class="scrim" id="scrim"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
+  <div class="toast" id="toast" role="status"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+</div>
+
+<script src="../i18n/i18n.js"></script>
+<script src="../i18n/it.js"></script>
+<script src="../i18n/en.js"></script>
+<script src="../data/bollo-2026.js"></script>
+<!-- engine from the main app (no screens): same files, same order rules -->
+<script src="../js/core.js"></script>
+<script src="../js/bollo.js"></script>
+<script src="../js/state.js"></script>
+<script src="../js/reminders.js"></script>
+<!-- the new app -->
+<script src="app.js"></script>
+</body>
+</html>

@@ -223,6 +223,8 @@ document.addEventListener("change", () => setTimeout(persist, 50), true);
 if (IS_APP && !window.Capacitor && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 document.title = tr("خودرو ایتالیا");
 loadNews();
-go(seen ? "home" : "welcome");
+// a link like ../?open=carta opens that tool directly (used by the new app preview in next/)
+const OPEN = new URLSearchParams(location.search).get("open");
+go(seen ? (["insurance", "carta", "check", "sos"].includes(OPEN) ? OPEN : "home") : "welcome");
 if (IS_APP) history.replaceState({ id: current, detail: state.detail }, "");
 syncReminders();

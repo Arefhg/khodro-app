@@ -1,12 +1,21 @@
 # Status
 
-Last update: 18 Dec 2026
+Last update: 27 Dec 2026
 
 ## Where we are
 - Version 0.3 is live on GitHub Pages and installed on Aref's iPhone.
 - v0.3: new Home with three sections (reminder, latest news, emergency numbers), in the old colorful style.
 - Phase 1 (redesign) has started. Three design directions are in `design/directions.html`.
   Waiting for Aref to choose one.
+
+## New app (27 Dec 2026) – preview, step 1 of 3
+- Backup of the old app: branch `backup/app-v0.4` on GitHub (the tag could not be pushed).
+- New design and screens in `next/` → https://arefhg.github.io/khodro-app/next/ . The old app is unchanged and still the main app.
+- Step 1 done: tab bar, page animations, Home (countdown + timeline + emergency numbers + news), Garage (wallet cards),
+  car page ("I paid it" with confetti), add/edit car, Bollo calculator, Tools, Settings (language, light/dark, region, reminders).
+- Reuses the tested engine (bollo math and rates, dates, translations, reminders) and the same saved data, so your cars show up.
+- Not yet in the new design (open in the current app): insurance, car card, used-car checklist, emergency list, welcome screens.
+- 7 new tests (39 in total).
 
 ## Store apps (iOS and Android)
 - Capacitor projects are in the repo: `ios/` and `android/`. They wrap the same web app.

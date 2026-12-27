@@ -1,6 +1,10 @@
 # Code map – where everything lives
 
 ```
+next/                 the NEW app (preview at /khodro-app/next/): new design, same engine
+  index.html          loads ../i18n, ../data, ../js/core.js, bollo.js, state.js, reminders.js, then app.js
+  app.css             the whole new design (colours at the top, light + dark)
+  app.js              screens (vHome, vGarage, vCar, vBollo, vTools, vMe), navigation, animations, add-car sheet
 site/index.html       the website (one file, fa/it/en) → /khodro-app/site/
 index.html            the app page: meta tags, the phone frame, and the list of scripts (≈60 lines)
 css/app.css           every style. Colors and sizes are variables at the top (--tint, --label…)
@@ -25,7 +29,7 @@ js/                   the app, loaded in this order ↓
   carta.js            the "کارت ماشین" screen: drawn card, zoom, flip, guided tour (sources: docs/CARTA_SOURCES.md)
   app.js              navigation + back button, taps/typing, saving, start   ← always last
 
-tests/                npm test – GitHub runs it on every push
+tests/                npm test – GitHub runs it on every push (next.test.mjs = the new app)
 ```
 
 ## How a tap becomes a screen
